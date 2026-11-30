@@ -17,3 +17,23 @@ model Project {
 
   @@map("projects")
 }
+
+model Pipeline {
+  id             String          @id @default(uuid())
+  title          String
+  createdAt      DateTime        @default(now())
+  pipelineStages PipelineStage[]
+
+  @@map("pipelines")
+}
+
+model PipelineStage {
+  id            String   @id @default(uuid())
+  name          String
+  pipelineOrder Int
+  pipelineId    String
+  pipeline      Pipeline @relation(fields: [pipelineId], references: [id])
+  createdAt     DateTime @default(now())
+
+  @@map("pipelineStage")
+}
